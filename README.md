@@ -63,7 +63,7 @@ scripts/                共享内核同步、语法自检、云函数部署
 
 示例课程视频（约 28MB）**不进版本库**，以 Release 附件形式提供：
 
-- 下载：[lesson1.mp4](https://github.com/<your-account>/childcharity-cloud/releases/download/v1.0.0/lesson1.mp4)
+- 下载：[lesson1.mp4](https://github.com/kyz060521/childcharity-cloud/releases/download/v1.0.0/lesson1.mp4)
 - 使用前放回 `miniprogram-app/asset/video/lesson1.mp4`（该目录下的 `*.mp4` 已被 `.gitignore` 排除）
 - 封面图 `asset/imgs/lesson1.png` 体积很小，仍随仓库提供，页面默认缩略图指向它，缺视频不影响页面渲染
 
