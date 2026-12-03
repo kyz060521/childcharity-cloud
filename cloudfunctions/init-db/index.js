@@ -87,15 +87,15 @@ async function seed(db) {
 
   // 示例学校
   let schoolId = null;
-  const schoolRes = await db.collection(COLLECTIONS.SCHOOL).where({ code: 'GUET-AI' }).limit(1).get();
+  const schoolRes = await db.collection(COLLECTIONS.SCHOOL).where({ code: 'DEMO-SCHOOL' }).limit(1).get();
   if (schoolRes.data.length) {
     schoolId = schoolRes.data[0]._id;
   } else {
     const created = await db.collection(COLLECTIONS.SCHOOL).add({
       data: {
-        name: '桂林电子科技大学人工智能学院',
-        code: 'GUET-AI',
-        region: '广西桂林',
+        name: '示例合作学校',
+        code: 'DEMO-SCHOOL',
+        region: '示例地区',
         type: 'college',
         status: 'active',
         adminIds: [],

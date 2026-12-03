@@ -4,19 +4,26 @@
 [![CI](https://img.shields.io/badge/CI-GitHub%20Actions-brightgreen.svg)](.github/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-50%20passed-brightgreen.svg)](.github/workflows/ci.yml)
 
-面向农村留守儿童的公益教育平台，覆盖学习端（课程、直播、互动）、志愿者工作台（资源上传、审核、授课）与平台管理端（内容治理、看板、账号管理）三侧。
+面向农村留守儿童的公益教育平台：志愿者上传与直播授课，儿童在线学习与互动，学院/平台两级管理端做内容治理与数据看板。
 
-技术栈沿用微信云开发（`wx.cloud` 云函数 / 云数据库 / 云存储，集合 `user`/`user2`，页面字段不变），在其上补齐企业级能力：API 网关、微服务拆分、JWT 分布式认证、RBAC、审计、限流、幂等、状态机、容器化媒体服务（WebRTC SFU）与完整测试。
+技术上以微信云开发为底座（`wx.cloud` 云函数 / 云数据库 / 云存储），在其上补 API 网关、五域微服务、JWT 分布式认证、RBAC、审计、限流、幂等、资源状态机，以及独立的 WebRTC SFU 媒体服务；客户端同时提供微信小程序（22 页）与 Flutter 多端。
+
+## 功能
+
+- **学习端**：课程广场（学科筛选 + 分页）、课程详情与播放、评论/收藏/举报、学习时长上报、直播列表与直播间（CDN 播放或 WebRTC 订阅）、个人学习概览。
+- **志愿者工作台**：课程云存储直传、建资源并提交审核、开播与互动消息、教学反馈（播放量、观看峰值、反馈关键词）。
+- **管理端**：资源审核与批量通过/驳回、评论审核队列（举报累计自动下架）、直播排期与回放审核、四类看板、CSV 报表导出、建校与账号开通（一次性初始口令）。
+- **跨端**：小程序与 Flutter 共用同一个 `api-gateway`、同一套 JWT 与权限点，不重复实现业务。
 
 ## 整体结构
 
 | 层 | 实现 |
 |---|---|
-| 接入层 | 云函数 `api-gateway`：一次调用统一入口，鉴权 → 限流 → 幂等 → 审计 → 内部签名转发 |
+| 接入层 | 云函数 `api-gateway`：统一入口，鉴权 → 限流 → 幂等 → 审计 → 内部签名转发 |
 | 业务层 | `svc-user` / `svc-content` / `svc-live` / `svc-analytics` / `svc-admin` 五个域微服务 |
 | 媒体层 | `server-live`：WebSocket 信令 + 房间管理 + SDP/ICE + SFU 适配 + 录制回调（Docker/K8s） |
 | 数据层 | 17 个云数据库集合 + 云存储 + CDN，状态机与安全规则见文档 |
-| 客户端 | `miniprogram/utils/`：`request`（重试/幂等/错误收敛）、`api`（动作清单）、`live`（直播适配） |
+| 客户端 | `miniprogram/`（`request` 重试/幂等/错误收敛、`api` 动作清单、`live` 直播双路径）、`flutter-app/` |
 
 ## 快速开始
 
@@ -44,16 +51,16 @@ cloudfunctions/
   svc-live/             直播排期/开播/加入/互动/录制回调/回放审核
   svc-analytics/        埋点与四类看板
   svc-admin/            审计、日统计、配置、建校、账号列表
-  init-db/              幂等建集合 + 平台管理员 + 默认配置
+  init-db/              幂等建集合 + 平台管理员 + 示例数据
   timer-aggregate/      每日聚合与过期数据清理（cron 0 5 1 * * * *）
-server-live/            WebRTC 信令与 SFU（express-less，纯 node + ws）
+server-live/            WebRTC 信令与 SFU（纯 node + ws）
   src/                  index/config/token/rooms/signaling/http/logger/media
   k8s/                  Deployment/Service/HPA/Ingress
   Dockerfile            docker-compose.yml（含 coturn）
-miniprogram-app/        可运行的小程序（原项目副本，页面结构不变，数据改走网关）
-  utils/                request（重试/幂等/错误收敛）、api（接口清单+响应适配）、live（直播双路径）
-  pages/                22 个页面：学习端 + 志愿者工作台 + 管理端（含评论审核、批量处理、报表导出）
-flutter-app/            多端客户端（JWT 登录、课程/直播/我的；本机 Flutter 3.50.1 已验证 analyze/test/build web/build apk）
+miniprogram-app/        可运行的小程序（页面结构沿原项目，数据改走网关）
+  utils/                request、api（接口清单+响应适配）、live（直播双路径）
+  pages/                22 个页面：学习端 + 志愿者工作台 + 管理端
+flutter-app/            多端客户端（JWT 登录、课程/直播/我的；已验证 analyze/test/build web/build apk）
 docs/                  01 架构 / 02 数据库 / 03 接口 / 04 权限 / 05 部署 / 06 设计与实现 / 07 页面与接口
 tests/                 云函数与共享内核单测 + 前端契约测试（Node 内置 test runner，零外部依赖）
 scripts/                共享内核同步、语法自检、云函数部署
@@ -64,8 +71,17 @@ scripts/                共享内核同步、语法自检、云函数部署
 示例课程视频（约 28MB）**不进版本库**，以 Release 附件形式提供：
 
 - 下载：[lesson1.mp4](https://github.com/kyz060521/childcharity-cloud/releases/download/v1.0.0/lesson1.mp4)
-- 使用前放回 `miniprogram-app/asset/video/lesson1.mp4`（该目录下的 `*.mp4` 已被 `.gitignore` 排除）
-- 封面图 `asset/imgs/lesson1.png` 体积很小，仍随仓库提供，页面默认缩略图指向它，缺视频不影响页面渲染
+- 使用前放回 `miniprogram-app/asset/video/lesson1.mp4`（该目录 `*.mp4` 已被 `.gitignore` 排除）
+- 封面图 `asset/imgs/lesson1.png` 随仓库提供，缺视频不影响页面渲染
+
+## 构建安装包
+
+```powershell
+cd flutter-app
+flutter build apk --release --dart-define=API_BASE=https://<你的环境id>.ap-shanghai.app.tcloudbase.com
+```
+
+**不要把嵌有真实环境地址的安装包发到 Release**：默认值已占位为 `YOUR_CLOUD_ENV_ID`，用它编出来的包只能看界面、连不上后端；公开分发请务必带上面的 `--dart-define`。
 
 ## 文档索引
 
@@ -78,9 +94,13 @@ scripts/                共享内核同步、语法自检、云函数部署
 
 ## 上线前必须处理的三件事
 
-1. **云开发环境**：仓库里统一用占位符 `YOUR_CLOUD_ENV_ID`——**先在云开发控制台建环境，再填回这个值**（`miniprogram-app/app.js` 的 `globalData.env`、`project.config.json` 的 `appid`、`flutter-app/lib/core/config.dart` 的 `API_BASE`，详见 [docs/05](docs/05-部署与运维.md) 第 1 节）。
+1. **云开发环境**：仓库里统一用占位符 `YOUR_CLOUD_ENV_ID`——**先在云开发控制台建环境，再填回这个值**（`miniprogram-app/app.js` 的 `globalData.env`、`project.config.json` 的 `appid`（现为 `touristappid`）、`flutter-app/lib/core/config.dart` 的 `API_BASE`，详见 [docs/05](docs/05-部署与运维.md) 第 1 节）。
 2. **集合索引与安全规则**：云函数 SDK 建不了，需在控制台按 `docs/02` 配置，否则儿童端可直接读集合绕过权限。
 3. **密钥**：`JWT_SECRET` / `INTERNAL_SECRET` / `SFU_SECRET` 必须是强随机值，且云函数与 `server-live` 两侧一致；生产缺失时 `server-live` 会拒绝启动。
+
+## 数据与隐私
+
+仓库内**不含任何真实儿童信息**：`init-db` 写入的学校、课程、志愿者均为虚构示例数据，可整条删除。真实部署请自行完成《个人信息保护法》《未成年人保护法》相关合规，并坚持最小必要采集。
 
 ## 开源与许可
 
@@ -88,7 +108,3 @@ scripts/                共享内核同步、语法自检、云函数部署
 - 参与开发：先读 [CONTRIBUTING.md](CONTRIBUTING.md)，提交前跑通文中列出的四条验证命令。
 - 安全：未成年人相关数据的安全问题请按 [SECURITY.md](SECURITY.md) 私下报告，不要公开提 Issue。
 - 公开仓库里不要提交真实 `appid`、云环境 id、`.env`、keystore；示例值统一放 `.env.example`。
-
-## 说明
-
-`archived/fastapi-scaffold/` 是早期探索的 Python 方案，与最终技术栈不符，仅作留档，不参与构建与部署。
