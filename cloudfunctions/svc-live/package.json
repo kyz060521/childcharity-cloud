@@ -1,0 +1,12 @@
+{
+  "engines": {
+    "node": ">=16"
+  },
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  },
+  "name": "svc-live",
+  "main": "index.js",
+  "version": "1.0.0",
+  "description": "儿童公益教育平台云函数 - svc-live"
+}

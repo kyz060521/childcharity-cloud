@@ -1,0 +1,38 @@
+{
+  "pages": [
+    "pages/FirstPage/FirstPage",
+    "pages/home/home",
+    "pages/me/me",
+    "pages/me2/me2",
+    "pages/change/change",
+    "pages/register/register",
+    "pages/login/login",
+    "pages/Lesson/Lesson",
+    "pages/My/My",
+    "pages/index/index",
+    "pages/search/search",
+    "pages/baike_knowledge/baike_knowledge",
+    "pages/readbook/readbook",
+    "pages/english/english",
+    "pages/sleep_story/sleep_story",
+    "pages/live/live",
+    "pages/live/room",
+    "pages/volunteer/apply",
+    "pages/mycontent/mycontent",
+    "pages/admin/review",
+    "pages/admin/dashboard",
+    "pages/admin/accounts"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "navigationBarTitleText": "公益教育",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于推荐所在地区的课程"
+    }
+  }
+}

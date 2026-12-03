@@ -1,0 +1,101 @@
+<!--pages/admin/review.wxml-->
+<view class="page">
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab {{tab === item.key ? 'active' : ''}}"
+      data-tab="{{item.key}}"
+      bindtap="switchTab"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="summary-bar" bindtap="goDashboard">
+    <text>查看本学院数据看板 / 导出报表</text>
+    <text>›</text>
+  </view>
+
+  <!-- 课程 -->
+  <view wx:if="{{tab === 'course'}}">
+    <view class="batch-bar">
+      <text class="batch-info">已选 {{selectedCount}} / {{courses.length}}</text>
+      <view class="batch-ops">
+        <text class="batch-op" bindtap="selectAll">全选/取消</text>
+        <text class="batch-op ok {{selectedCount ? '' : 'disabled'}}" bindtap="batchApprove">批量通过</text>
+        <text class="batch-op bad {{selectedCount ? '' : 'disabled'}}" bindtap="batchReject">批量驳回</text>
+      </view>
+    </view>
+
+    <view wx:if="{{!courses.length && !loading}}" class="empty">没有待审核的课程</view>
+    <view class="card {{item.checked ? 'checked' : ''}}" wx:for="{{courses}}" wx:key="id">
+      <view class="card-head" data-id="{{item.id}}" bindtap="toggleSelect">
+        <view class="checkbox {{item.checked ? 'on' : ''}}">{{item.checked ? '✓' : ''}}</view>
+        <text class="title">{{item.title}}</text>
+      </view>
+      <text class="sub">{{item.author}} · {{item.durationMin}} 分钟</text>
+      <text class="desc">{{item.summary}}</text>
+      <view class="tags">
+        <text class="tag" wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this">{{t}}</text>
+      </view>
+      <view class="actions">
+        <button class="btn approve" size="mini" data-id="{{item.id}}" data-type="course" bindtap="approve">通过</button>
+        <button class="btn reject" size="mini" data-id="{{item.id}}" data-type="course" bindtap="reject">驳回</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 志愿者 -->
+  <view wx:if="{{tab === 'volunteer'}}">
+    <view wx:if="{{!volunteers.length && !loading}}" class="empty">没有待审核的志愿者</view>
+    <view class="card" wx:for="{{volunteers}}" wx:key="id">
+      <text class="title">{{item.realName}}</text>
+      <text class="sub">{{item.college}} · 学号 {{item.studentNo}}</text>
+      <text class="desc">{{item.intro}}</text>
+      <view class="actions">
+        <button class="btn approve" size="mini" data-id="{{item.id}}" data-type="volunteer" bindtap="approve">通过</button>
+        <button class="btn reject" size="mini" data-id="{{item.id}}" data-type="volunteer" bindtap="reject">驳回</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 回放 -->
+  <view wx:if="{{tab === 'replay'}}">
+    <view wx:if="{{!replays.length && !loading}}" class="empty">没有待审核的回放</view>
+    <view class="card" wx:for="{{replays}}" wx:key="id">
+      <text class="title">{{item.title}}</text>
+      <text class="sub">{{item.anchor}} · {{item.durationMin}} 分钟</text>
+      <view class="actions">
+        <button class="btn approve" size="mini" data-id="{{item.id}}" data-type="replay" bindtap="approve">上线回放</button>
+        <button class="btn reject" size="mini" data-id="{{item.id}}" data-type="replay" bindtap="reject">驳回</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评论：举报达阈值或内容安全降级的评论在此人工兜底 -->
+  <view wx:if="{{tab === 'comment'}}">
+    <view wx:if="{{!comments.length && !loading}}" class="empty">没有待处理评论</view>
+    <view class="card" wx:for="{{comments}}" wx:key="id">
+      <text class="title">{{item.nickname}} · {{item.targetTitle}}</text>
+      <text class="desc">{{item.content}}</text>
+      <text class="sub" wx:if="{{item.reportCount}}">被举报 {{item.reportCount}} 次{{item.reason ? ' · ' + item.reason : ''}}</text>
+      <view class="actions">
+        <button class="btn approve" size="mini" data-id="{{item.id}}" data-type="comment" bindtap="approve">保留</button>
+        <button class="btn reject" size="mini" data-id="{{item.id}}" data-type="comment" bindtap="reject">隐藏</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="tip" wx:if="{{loading}}">加载中…</view>
+</view>
+
+<!-- 驳回原因弹层 -->
+<view class="mask" wx:if="{{showReject}}">
+  <view class="dialog">
+    <text class="dialog-title">{{rejectTitle}}</text>
+    <textarea class="dialog-input" value="{{rejectReason}}" bindinput="onRejectInput" placeholder="会同步给提交人，请写清具体问题" maxlength="200" />
+    <view class="dialog-actions">
+      <button class="btn" size="mini" bindtap="cancelReject">取消</button>
+      <button class="btn reject" size="mini" bindtap="confirmReject">确认</button>
+    </view>
+  </view>
+</view>

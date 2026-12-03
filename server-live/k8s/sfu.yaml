@@ -1,0 +1,109 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: childcharity-sfu
+  labels: { app: childcharity-sfu, tier: media }
+spec:
+  replicas: 3
+  strategy:
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 1 }
+  selector:
+    matchLabels: { app: childcharity-sfu }
+  template:
+    metadata:
+      labels: { app: childcharity-sfu }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels: { app: childcharity-sfu }
+      containers:
+        - name: sfu
+          image: registry.example.com/childcharity/server-live:1.0.0
+          imagePullPolicy: IfNotPresent
+          args: ['node', 'src/index.js']
+          ports:
+            - { name: http, containerPort: 8080 }
+            - { name: media-udp, containerPort: 40000, protocol: UDP }
+          envFrom:
+            - configMapRef: { name: childcharity-sfu-config }
+            - secretRef: { name: childcharity-sfu-secret }
+          resources:
+            requests: { cpu: 200m, memory: 256Mi }
+            limits: { cpu: '2', memory: '2Gi' }
+          readinessProbe:
+            httpGet: { path: /healthz, port: http }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          lifecycle:
+            preStop:
+              exec:
+                command: ['sh', '-c', 'sleep 5']
+      terminationGracePeriodSeconds: 30
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: childcharity-sfu
+spec:
+  type: ClusterIP
+  selector: { app: childcharity-sfu }
+  ports:
+    - { name: http, port: 8080, targetPort: http }
+    - { name: media-udp, port: 40000, targetPort: media-udp, protocol: UDP }
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: childcharity-sfu
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: childcharity-sfu
+  minReplicas: 3
+  maxReplicas: 20
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 60 } }
+    - type: Resource
+      resource: { name: memory, target: { type: Utilization, averageUtilization: 70 } }
+  behavior:
+    scaleUp: { stabilizationWindowSeconds: 60, policies: [{ type: Percent, value: 100, periodSeconds: 60 }] }
+    scaleDown: { stabilizationWindowSeconds: 300, policies: [{ type: Percent, value: 50, periodSeconds: 60 }] }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: childcharity-sfu
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: '3600'
+    nginx.ingress.kubernetes.io/proxy-send-timeout: '3600'
+    nginx.ingress.kubernetes.io/websocket-services: childcharity-sfu
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [sfu.childcharity.example.com]
+      secretName: sfu-tls
+  rules:
+    - host: sfu.childcharity.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: childcharity-sfu
+                port: { name: http }

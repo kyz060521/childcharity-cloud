@@ -1,0 +1,106 @@
+<view class="video-container">
+  <video 
+    id="myVideo" 
+    poster="{{poster}}"
+    src="{{src}}" 
+    binderror="videoErrorCallback" 
+    danmu-list="{{danmuList}}" 
+    enable-danmu 
+    danmu-btn="{{danmuBtn}}"
+    controls 
+    object-fit="contain"
+    bindtap="doubleClickPlayAndPause">
+  </video>
+
+  <view>
+    <scroll-view class="scroll-x" 
+      scroll-x="true" 
+      scroll-with-animation>
+      <block wx:for="{{tabs}}" wx:key="index">
+        <view id="{{index}}" 
+          class="item {{activeIndex == index ? 'active' : ''}}" 
+          bindtap="tabClick">
+          {{item}}
+        </view>
+      </block>
+      <block>
+        <view class="item danmu" bindtap="danmuBtn">
+          <image wx:if="{{danmuBtn}}" src="/image/danmu.png"></image>
+          <image wx:else src="/image/danmu-close.png"></image>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <swiper class="swiper-box" 
+    style="height:calc(100vh - 76rpx);"  
+    bindchange="change" 
+    current="{{activeIndex}}">
+    <swiper-item>
+      <scroll-view scroll-y="true" class="scroll-y">
+        <view class="introduction">
+          <!-- 用户头像和关注 -->
+          <view class="userinfo">
+            <view class="user">
+              <image src="{{videoDetail.authorAvatar || '/image/7.jpeg'}}"></image>
+              <text>{{videoDetail.authorName || '用户名'}}</text>
+            </view>
+            <view class="btn">
+              + 关注
+            </view>
+          </view>
+          <!-- 视频简介 -->
+          <view class="video-introduction">
+            <label class="label-wrapper">
+              <image src="/image/fire.png"></image>
+              <label class="label">热门</label>
+            </label>
+            <text>{{videoDetail.description || '暂无简介'}}</text>
+          </view>
+          <!-- 视频播放信息 -->
+          <view class="video-info">
+            <view class="view-counts">
+              <image src="/image/view-counts.png"/>
+              <text>{{videoDetail.viewCount || '0'}}万</text>
+            </view>
+            <view>{{videoDetail.createTime || '2022-11-10'}}</view>
+          </view>
+          <!-- 点赞 收藏 转发等操作 -->
+          <view class="good-collect"> 
+            <view class="col">
+              <image src="/image/view-counts.png"></image>
+              <text>{{videoDetail.likeCount || '888'}}</text>
+            </view>
+            <view class="col">
+              <image src="/image/view-counts.png"></image>
+              <text>{{videoDetail.favoriteCount || '9.9万'}}</text>
+            </view>
+            <view class="col">
+              <image src="/image/view-counts.png"></image>
+              <text>{{videoDetail.shareCount || '88万'}}</text>
+            </view>
+            <view class="col">
+              <image src="/image/view-counts.png"></image>
+              <text>{{videoDetail.commentCount || '999'}}</text>
+            </view>
+          </view>
+
+          <!-- 推荐视频组件 -->
+          <Video-Recommend videoRecommendList="{{videoRecommendList}}"></Video-Recommend>
+        </view>
+      </scroll-view>
+    </swiper-item>
+    <swiper-item>
+      <scroll-view scroll-y="true" class="scroll-y">
+        <view class="comment">
+          <!-- 评论组件 -->
+          <Comment 
+            commentNum="{{commentNum}}" 
+            commentList="{{commentList}}"
+            bindreport="onReportComment">
+          </Comment>
+        </view>
+      </scroll-view>
+    </swiper-item>
+  </swiper>
+</view>

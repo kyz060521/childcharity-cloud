@@ -1,0 +1,13 @@
+<!--pages/register/register.wxml-->
+<form bindsubmit="reg">
+  <view class="item">
+    <text>手机:</text>
+    <input name="phone" type="number" maxlength="11" placeholder="请输入您的手机号（便于老师联系）" />
+  </view>
+  <view class="item">
+    <text>姓名:</text>
+    <input name="name" maxlength="20" placeholder="输入姓名或昵称" />
+  </view>
+  <button id="btn1" formType="submit">完成绑定</button>
+</form>
+<view class="tip-line">微信身份已自动识别，无需设置密码</view>

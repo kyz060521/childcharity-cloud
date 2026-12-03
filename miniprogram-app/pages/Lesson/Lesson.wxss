@@ -1,0 +1,54 @@
+.page { padding: 24rpx 24rpx 160rpx; background: #f8f8f8; }
+
+.filter { display: flex; flex-wrap: wrap; margin-bottom: 20rpx; }
+.chip {
+  padding: 10rpx 24rpx;
+  margin: 0 16rpx 16rpx 0;
+  border-radius: 28rpx;
+  background: #fff;
+  color: #666;
+  font-size: 26rpx;
+}
+.chip-active { background: #ff8a65; color: #fff; }
+
+.entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  margin-bottom: 24rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #ffb199, #ff8a65);
+  color: #fff;
+}
+.entry-title { font-size: 28rpx; font-weight: 600; }
+.entry-arrow { font-size: 24rpx; }
+
+.grid { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.card {
+  width: 48%;
+  margin-bottom: 24rpx;
+  padding: 16rpx;
+  border-radius: 20rpx;
+  background: #fff;
+  box-sizing: border-box;
+}
+.cover { width: 100%; height: 180rpx; border-radius: 14rpx; background: #eee; }
+.title { display: block; margin-top: 12rpx; font-size: 28rpx; color: #333; font-weight: 600; }
+.desc { display: block; margin-top: 6rpx; font-size: 22rpx; color: #999; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; margin-top: 10rpx; }
+.tag { font-size: 20rpx; color: #ff8a65; background: #fff3ee; border-radius: 8rpx; padding: 4rpx 10rpx; margin-right: 8rpx; }
+.duration { font-size: 20rpx; color: #bbb; }
+
+.tip { text-align: center; color: #bbb; font-size: 24rpx; padding: 30rpx 0; }
+
+.tab-bar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; justify-content: space-around;
+  padding: 12rpx 0;
+  background: #fff;
+  border-top: 1rpx solid #eee;
+}
+.tab-item { display: flex; flex-direction: column; align-items: center; }
+.tab-icon { width: 44rpx; height: 44rpx; }
+.tab-title { font-size: 22rpx; color: #666; }

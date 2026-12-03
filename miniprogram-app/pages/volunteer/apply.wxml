@@ -1,0 +1,39 @@
+<!--pages/volunteer/apply.wxml-->
+<view class="page">
+  <view class="status {{status}}">
+    <text class="status-title">{{statusText}}</text>
+    <text class="status-note" wx:if="{{reviewNote}}">审核意见：{{reviewNote}}</text>
+  </view>
+
+  <view class="form" wx:if="{{status !== 'approved'}}">
+    <view class="field">
+      <text class="label">真实姓名</text>
+      <input value="{{form.realName}}" data-field="realName" bindinput="onInput" placeholder="用于身份核验" maxlength="20" />
+    </view>
+    <view class="field">
+      <text class="label">学院 / 学校</text>
+      <input value="{{form.college}}" data-field="college" bindinput="onInput" placeholder="如：人工智能学院" maxlength="30" />
+    </view>
+    <view class="field">
+      <text class="label">学号</text>
+      <input value="{{form.studentNo}}" data-field="studentNo" bindinput="onInput" placeholder="在校学号" maxlength="20" />
+    </view>
+    <view class="field" wx:if="{{schools.length}}">
+      <text class="label">所属合作学校</text>
+      <picker range="{{schools}}" range-key="name" value="{{schoolIndex}}" bindchange="onSchoolChange">
+        <view class="picker">{{schools[schoolIndex].name || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <text class="label">个人介绍</text>
+      <textarea value="{{form.intro}}" data-field="intro" bindinput="onInput" placeholder="擅长学科、可授课时间等" maxlength="200" />
+    </view>
+
+    <button class="submit" bindtap="submit" disabled="{{submitting}}">{{submitting ? '提交中…' : '提交申请'}}</button>
+    <view class="hint">提交后由学院管理员审核，通过即可上传课程与开播。</view>
+  </view>
+
+  <view class="approved" wx:else>
+    <button class="submit" bindtap="goContent">去上传课程 / 开播</button>
+  </view>
+</view>

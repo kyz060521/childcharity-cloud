@@ -1,0 +1,98 @@
+<!-- 搜索和年龄选择容器 -->
+<view class="search-and-age-container">
+  <!-- 年龄选择按钮 - 移除外层容器的bindtap -->
+  <view class="section">
+    <picker mode="selector" range="{{grades}}" value="{{selectedGradeIndex}}" bindchange="bindGradeChange">
+        <view class="picker">
+            {{selectedGrade}}<image src="/asset/imgs/age.png" class="triangle"></image>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar" bindtap="search">
+    <image class="icon-search" src="/asset/imgs/search.png"></image>
+    <input class="search-input" type="text" placeholder="输入你想搜索的内容"/> 
+  </view>
+</view>
+
+<!--目录-->
+<view class="container2">
+  <view class="cata-list">
+    <!-- 使用wx:for循环遍历cataList数组 -->
+    <view wx:for="{{cataList}}" wx:key="unique" class="cata-item {{item.title === '推荐' ? 'default-active' : ''}}" bindtap="cata" data-index="{{index}}">
+      <view class="cata-title">{{item.title}}</view>
+    </view>
+    <!-- 指示器 -->
+  <view class="indicator" style="left: {{indicatorPosition}}px;"></view>
+  </view>
+</view>
+
+<!-- 百科知识、学前教育、英语启蒙、哄睡故事 -->
+<view class="container">
+  <view class="nav-list">
+    <view class="nav-item" bindtap="nav" wx:for="{{navList}}" wx:key="title" data-path="{{item.path}}">
+      <image class="nav-icon" src="{{item.icon}}" mode="aspectFit"></image>
+      <text class="nav-title">{{item.title}}</text>
+    </view>
+  </view>
+</view>
+
+<!--新课上线标题-->
+
+<view class="new-course">
+  <image class="icon" src="/asset/imgs/new_lesson.png"></image>
+  <text class="title">新课上线</text>
+</view>
+
+<!--新课上线-->
+<view class="video-list">
+  <view class="video-card" wx:for="{{courses_1}}" wx:key="id" bindtap="goToVideoDetail" data-id="{{item.id}}">
+    <image class="video-image" src="{{item.thumbnail}}"></image>
+    <text class="video-title">{{item.title}}</text>
+    <text class="video-description">{{item.description}}</text>
+    <view class="video-views-container"> <!-- 新增一个容器来包裹图标和文本 -->
+      <image class="video-views-icon" src="/asset/imgs/view.png"></image>
+      <text class="video-views">{{item.views}}万</text>
+    </view>
+  </view>
+</view>
+
+<!--视频推荐标题-->
+<view class="new-course2">
+  <image class="icon2" src="/asset/imgs/new_lesson.png"></image>
+  <text class="title_PerRecommen">视频推荐</text>
+</view>
+
+<view class="PerRecommen_List">
+  <view class="RecomCourse-card" wx:for="{{PerRecommen_Courses}}" wx:key="id" bindtap="goToVideoDetail" data-id="{{item.id}}">
+    <image class="RecomCourse-image" src="{{item.thumbnail}}"></image>
+    <view class="text-container">
+      <text class="RecomCourse-title">{{item.title}}</text>
+      <text class="RecomCourse-description">{{item.description}}</text>
+      <view class="views-container">
+        <image class="views-icon" src="/asset/imgs/view.png"></image>
+        <text class="views">{{item.views}}万</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 底部提示 -->
+<view class="no-more-content">没有其他内容了~</view>
+
+<!-- 底部导航栏 -->
+<view class="tab-bar">
+  <view class="tab-item" bindtap="navigateToHome">
+    <image class="tab-icon" src="/asset/imgs/Bottom_Navigation_Hom_1.png"></image>
+    <text class="tab-title">首页</text>
+  </view>
+  <view class="tab-item" bindtap="navigateToCourses">
+    <image class="tab-icon" src="/asset/imgs/Bottom_Navigation_Les.png"></image>
+    <text class="tab-title">课程</text>
+  </view>
+  <view class="tab-item" bindtap="navigateToProfile">
+    <image class="tab-icon" src="/asset/imgs/Bottom_Navigation_My.png"></image>
+    <text class="tab-title">我的</text>
+  </view>
+</view>

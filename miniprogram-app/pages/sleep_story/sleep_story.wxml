@@ -1,0 +1,5 @@
+<!--pages/sleep_story.wxml-->
+<text>pages/sleep_story.wxml</text>
+<view class="container">
+  <text>哄睡故事</text>
+</view>

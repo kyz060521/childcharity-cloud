@@ -1,0 +1,62 @@
+<!--pages/admin/dashboard.wxml-->
+<view class="page">
+  <view class="scope" wx:if="{{isPlatformAdmin}}">
+    <view class="scope-item {{scope === 'school' ? 'active' : ''}}" data-scope="school" bindtap="switchScope">本学院</view>
+    <view class="scope-item {{scope === 'platform' ? 'active' : ''}}" data-scope="platform" bindtap="switchScope">全平台</view>
+  </view>
+
+  <!-- 学院视角 -->
+  <view wx:if="{{scope === 'school' && school}}">
+    <view class="hero">
+      <text class="hero-num">{{school.approvalRate}}%</text>
+      <text class="hero-label">内容审核通过率</text>
+    </view>
+
+    <view class="grid">
+      <view class="cell"><text class="num">{{school.total}}</text><text class="label">资源总数</text></view>
+      <view class="cell"><text class="num warn">{{school.pending}}</text><text class="label">待审核</text></view>
+      <view class="cell"><text class="num">{{school.published}}</text><text class="label">已上线</text></view>
+      <view class="cell"><text class="num">{{school.rejected}}</text><text class="label">已驳回</text></view>
+      <view class="cell"><text class="num">{{school.liveCount}}</text><text class="label">直播场次</text></view>
+      <view class="cell"><text class="num warn">{{school.replayPending}}</text><text class="label">回放待审</text></view>
+      <view class="cell"><text class="num">{{school.childCount}}</text><text class="label">在册学生</text></view>
+    </view>
+
+    <button class="cta" bindtap="goReview">去审核（{{school.pending + school.replayPending}} 项待处理）</button>
+  </view>
+
+  <view wx:elif="{{scope === 'school' && !school}}" class="empty">账号未绑定学校，或暂无统计数据</view>
+
+  <!-- 平台视角 -->
+  <view wx:if="{{scope === 'platform' && platform}}">
+    <view class="grid">
+      <view class="cell"><text class="num">{{platform.users}}</text><text class="label">账号数</text></view>
+      <view class="cell"><text class="num">{{platform.children}}</text><text class="label">在册学生</text></view>
+      <view class="cell"><text class="num">{{platform.courses}}</text><text class="label">课程数</text></view>
+      <view class="cell"><text class="num">{{platform.published}}</text><text class="label">已上线</text></view>
+      <view class="cell"><text class="num">{{platform.lives}}</text><text class="label">直播场次</text></view>
+      <view class="cell"><text class="num warn">{{platform.pendingReviews}}</text><text class="label">待审核</text></view>
+    </view>
+
+    <view class="trend" wx:if="{{trend.length}}">
+      <view class="trend-title">近 30 天趋势</view>
+      <view class="trend-row" wx:for="{{trend}}" wx:key="day">
+        <text class="day">{{item.day}}</text>
+        <view class="bar" style="width: {{item.learningHours > 0 ? (item.learningHours / 8) : 1}}%;"></view>
+        <text class="val">{{item.learningHours}} h</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 报表导出：与看板同屏，审核/运营周报直接出 CSV -->
+  <view class="export-card">
+    <view class="export-title">导出报表（CSV，Excel 可直接打开）</view>
+    <view class="export-ops">
+      <view class="export-btn" data-type="resources" bindtap="exportCsv">课程明细</view>
+      <view class="export-btn" data-type="daily" bindtap="exportCsv">学习日报</view>
+      <view class="export-btn" data-type="audit" bindtap="exportCsv">操作审计</view>
+    </view>
+  </view>
+
+  <view class="tip" wx:if="{{loading}}">加载中…</view>
+</view>

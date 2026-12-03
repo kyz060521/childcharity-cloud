@@ -1,0 +1,5 @@
+<!--pages/readbook.wxml-->
+<text>pages/readbook.wxml</text>
+<view class="container">
+  <text>学前阅读</text>
+</view>

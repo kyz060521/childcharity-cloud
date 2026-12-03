@@ -1,0 +1,41 @@
+<!--pages/live/room.wxml-->
+<view class="room">
+  <view class="stage">
+    <live-player
+      wx:if="{{playUrl}}"
+      id="lp-{{liveId}}"
+      class="player"
+      src="{{playUrl}}"
+      mode="RTC"
+      autoplay="{{true}}"
+      object-fit="contain"
+      min-cache="0.3"
+      max-cache="2"
+      bindtimeupdate="onTimeUpdate"
+    />
+    <view wx:elif="{{mode === 'webrtc' && joined}}" class="stage-tip">已连接 WebRTC，等待老师推流…</view>
+    <view wx:else class="stage-tip">{{joining ? '正在进入直播间…' : '直播尚未开始'}}</view>
+  </view>
+
+  <view class="head">
+    <text class="title">{{detail.title}}</text>
+    <text class="anchor">{{detail.anchor}}</text>
+  </view>
+
+  <scroll-view class="chat" scroll-y scroll-top="{{scrollTop}}" scroll-with-animation>
+    <view wx:if="{{!messages.length}}" class="chat-empty">还没有同学发言，说点什么吧</view>
+    <view class="msg" wx:for="{{messages}}" wx:key="id">
+      <text class="who">{{item.nickname}}</text>
+      <text class="text">{{item.content}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="input-bar">
+    <input class="input" value="{{inputValue}}" placeholder="和大家说点什么…" bindinput="onInput" confirm-type="send" bindconfirm="send" />
+    <button class="send" size="mini" bindtap="send">发送</button>
+  </view>
+
+  <view class="anchor-bar" wx:if="{{isAnchor}}">
+    <button class="danger" size="mini" bindtap="endLive">结束直播</button>
+  </view>
+</view>

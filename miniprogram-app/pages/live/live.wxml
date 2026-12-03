@@ -1,0 +1,37 @@
+<!--pages/live/live.wxml-->
+<view class="page">
+  <view class="banner">
+    <text class="banner-title">公益直播课堂</text>
+    <text class="banner-sub">志愿者老师正在给孩子们上课</text>
+  </view>
+
+  <view class="section">
+    <view class="section-title">正在直播</view>
+    <view wx:if="{{!living.length}}" class="empty">当前没有直播，可以看看回放</view>
+    <view class="live-card" wx:for="{{living}}" wx:key="id" data-id="{{item.id}}" bindtap="enter">
+      <image class="live-cover" src="{{item.cover}}" mode="aspectFill" />
+      <view class="live-info">
+        <view class="live-head">
+          <text class="badge {{item.status === 'living' ? 'badge-live' : ''}}">{{item.status === 'living' ? '直播中' : '未开始'}}</text>
+          <text class="live-title">{{item.title}}</text>
+        </view>
+        <text class="live-meta">{{item.anchor}}{{item.viewers ? ' · ' + item.viewers + ' 人在看' : ''}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">回放专区</view>
+    <view wx:if="{{!replays.length}}" class="empty">还没有审核通过的回放</view>
+    <view class="live-card" wx:for="{{replays}}" wx:key="id" data-id="{{item.id}}" bindtap="enter">
+      <image class="live-cover" src="{{item.cover}}" mode="aspectFill" />
+      <view class="live-info">
+        <text class="live-title">{{item.title}}</text>
+        <text class="live-meta">{{item.anchor}} · 已审核回放</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="fab" wx:if="{{isVolunteer}}" bindtap="goCreate">开播 / 上传课程</view>
+  <view class="tip" wx:if="{{loading}}">加载中…</view>
+</view>

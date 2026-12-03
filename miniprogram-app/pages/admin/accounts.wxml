@@ -1,0 +1,65 @@
+<!--pages/admin/accounts.wxml-->
+<view class="page">
+  <view class="card">
+    <view class="card-title">新建管理员账号</view>
+
+    <view class="field">
+      <text class="label">角色</text>
+      <picker range="{{roles}}" range-key="label" value="{{roleIndex}}" bindchange="onRoleChange">
+        <view class="picker">{{roles[roleIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="label">绑定学校</text>
+      <picker range="{{schools}}" range-key="name" value="{{schoolIndex}}" bindchange="onSchoolChange">
+        <view class="picker">{{schools.length ? schools[schoolIndex].name : '暂无学校，请先创建'}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="label">昵称</text>
+      <input value="{{form.nickname}}" data-field="nickname" bindinput="onInput" placeholder="如：李老师" maxlength="20" />
+    </view>
+
+    <view class="field">
+      <text class="label">手机号（可选）</text>
+      <input type="number" maxlength="11" value="{{form.phone}}" data-field="phone" bindinput="onInput" placeholder="用于后续登录绑定" />
+    </view>
+
+    <button class="cta" bindtap="createAccount" disabled="{{submitting}}">创建账号</button>
+  </view>
+
+  <view class="card">
+    <view class="row-head">
+      <text class="card-title">合作学校</text>
+      <text class="link" bindtap="toggleSchoolForm">{{showSchoolForm ? '收起' : '新建学校'}}</text>
+    </view>
+
+    <view wx:if="{{showSchoolForm}}" class="school-form">
+      <input placeholder="学校编码，如 GUET-AI" value="{{schoolForm.code}}" data-field="code" bindinput="onSchoolFormInput" />
+      <input placeholder="学校名称" value="{{schoolForm.name}}" data-field="name" bindinput="onSchoolFormInput" />
+      <input placeholder="所在地区" value="{{schoolForm.region}}" data-field="region" bindinput="onSchoolFormInput" />
+      <button class="mini" bindtap="createSchool">保存</button>
+    </view>
+
+    <view class="row" wx:for="{{schools}}" wx:key="_id">
+      <text class="row-title">{{item.name}}</text>
+      <text class="row-sub">{{item.region}}{{item.code ? ' · ' + item.code : ''}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row-head">
+      <text class="card-title">账号列表</text>
+      <text class="link" bindtap="goDashboard">看板 ›</text>
+    </view>
+    <view wx:if="{{!users.length}}" class="empty">暂无账号</view>
+    <view class="row" wx:for="{{users}}" wx:key="id">
+      <text class="row-title">{{item.nickname || item.id}}</text>
+      <text class="row-sub">{{item.roles}}{{item.phone ? ' · ' + item.phone : ''}} · {{item.status}}</text>
+    </view>
+  </view>
+
+  <view class="tip" wx:if="{{loading}}">加载中…</view>
+</view>

@@ -1,0 +1,38 @@
+<!--pages/search/search.wxml-->
+<view class="page">
+  <view class="bar">
+    <input
+      class="input"
+      value="{{keyword}}"
+      placeholder="搜索课程名称 / 学科"
+      confirm-type="search"
+      bindinput="onInput"
+      bindconfirm="onConfirm"
+      focus="{{true}}"
+    />
+    <text class="back" bindtap="back">取消</text>
+  </view>
+
+  <view class="history" wx:if="{{history.length && !searched}}">
+    <view class="history-head">
+      <text>历史搜索</text>
+      <text class="clear" bindtap="clearHistory">清空</text>
+    </view>
+    <view class="chips">
+      <text wx:for="{{history}}" wx:key="*this" class="chip" data-kw="{{item}}" bindtap="tapHistory">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="list">
+    <view class="item" wx:for="{{results}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <image class="cover" src="{{item.thumbnail}}" mode="aspectFill" />
+      <view class="text">
+        <text class="title">{{item.title}}</text>
+        <text class="desc">{{item.description}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tip" wx:if="{{searching}}">搜索中…</view>
+  <view class="tip" wx:elif="{{searched && !results.length}}">没有找到相关课程</view>
+</view>

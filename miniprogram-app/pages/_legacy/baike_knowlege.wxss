@@ -1,0 +1,29 @@
+/* pages/baike_knowledge/baike_knowlege.wxss */
+.container {
+  padding: 20px;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: #f9f9f9;
+  border-radius: 5px;
+}
+
+.nav-icon {
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+}
+
+.nav-title {
+  font-size: 16px;
+  color: #333;
+}

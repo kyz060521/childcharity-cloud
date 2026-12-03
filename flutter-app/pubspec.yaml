@@ -1,0 +1,26 @@
+name: childcharity_app
+description: 农村留守儿童公益教育平台 · Flutter 多端（JWT 接入云开发微服务）
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  shared_preferences: ^2.2.2
+  web_socket_channel: ^2.4.0
+  flutter_webrtc: ^1.7.0
+  video_player: ^2.8.6
+  intl: ^0.19.0
+  material_ui: ^0.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

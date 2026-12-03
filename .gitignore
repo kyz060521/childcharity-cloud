@@ -1,0 +1,45 @@
+# 依赖与构建产物
+node_modules/
+server-live/node_modules/
+coverage/
+build/
+dist/
+
+# Flutter
+.flutter-plugins
+.flutter-plugins-dependencies
+flutter-app/.dart_tool/
+flutter-app/build/
+flutter-app/.packages
+flutter-app/.flutter-plugins*
+flutter-app/android/.gradle/
+flutter-app/android/local.properties
+flutter-app/android/app/debug/
+flutter-app/android/app/profile/
+flutter-app/android/app/release/
+*.apk
+*.aab
+*.ipa
+
+# 演示素材（大文件不进版本库，走 Release 附件）
+miniprogram-app/asset/video/*.mp4
+
+# Android 签名材料（务必不要提交）
+*.jks
+*.keystore
+key.properties
+local.properties
+
+# 环境与密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 日志与编辑器
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.iml

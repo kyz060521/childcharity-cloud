@@ -1,0 +1,33 @@
+<!--pages/My/My.wxml-->
+<view class="page">
+  <view class="summary">
+    <view class="stat">
+      <text class="num">{{totalMinutes}}</text>
+      <text class="label">累计学习（分钟）</text>
+    </view>
+    <view class="stat">
+      <text class="num">{{dayStreak}}</text>
+      <text class="label">学习天数</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">我喜欢的学科</view>
+    <view wx:if="{{!categories.length}}" class="empty">还没有学习记录，去看看课程吧</view>
+    <view class="cat" wx:for="{{categories}}" wx:key="name">
+      <text class="cat-name">{{item.name}}</text>
+      <text class="cat-num">{{item.minutes}} 分钟</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">我的收藏</view>
+    <view wx:if="{{!favorites.length}}" class="empty">还没有收藏课程</view>
+    <view class="fav" wx:for="{{favorites}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <image class="fav-cover" src="{{item.thumbnail}}" mode="aspectFill" />
+      <text class="fav-title">{{item.title}}</text>
+    </view>
+  </view>
+
+  <view class="tip" wx:if="{{loading}}">加载中…</view>
+</view>

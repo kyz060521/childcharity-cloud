@@ -1,0 +1,27 @@
+.page { padding: 24rpx 24rpx 140rpx; background: #f8f8f8; min-height: 100vh; }
+
+.banner { padding: 32rpx; border-radius: 24rpx; background: linear-gradient(135deg, #ff9a76, #ff6f61); color: #fff; }
+.banner-title { display: block; font-size: 36rpx; font-weight: 700; }
+.banner-sub { display: block; margin-top: 8rpx; font-size: 24rpx; opacity: .9; }
+
+.section { margin-top: 28rpx; }
+.section-title { font-size: 28rpx; font-weight: 600; color: #333; margin-bottom: 16rpx; }
+.empty { font-size: 24rpx; color: #bbb; padding: 24rpx; background: #fff; border-radius: 16rpx; }
+
+.live-card { display: flex; padding: 18rpx; margin-bottom: 16rpx; border-radius: 18rpx; background: #fff; }
+.live-cover { width: 200rpx; height: 130rpx; border-radius: 12rpx; background: #eee; }
+.live-info { flex: 1; margin-left: 18rpx; }
+.live-head { display: flex; align-items: center; }
+.badge { font-size: 20rpx; color: #999; background: #f2f2f2; padding: 4rpx 10rpx; border-radius: 8rpx; margin-right: 10rpx; }
+.badge-live { color: #fff; background: #ff5252; }
+.live-title { font-size: 28rpx; color: #333; font-weight: 600; }
+.live-meta { display: block; margin-top: 12rpx; font-size: 22rpx; color: #999; }
+
+.fab {
+  position: fixed; right: 32rpx; bottom: 60rpx;
+  padding: 20rpx 32rpx;
+  border-radius: 40rpx;
+  background: #ff8a65; color: #fff; font-size: 26rpx;
+  box-shadow: 0 8rpx 20rpx rgba(255, 138, 101, .4);
+}
+.tip { text-align: center; color: #bbb; font-size: 24rpx; padding: 30rpx 0; }

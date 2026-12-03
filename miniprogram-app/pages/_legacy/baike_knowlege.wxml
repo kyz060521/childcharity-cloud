@@ -1,0 +1,5 @@
+<!--pages/baike_knowledge.wxml-->
+<text>pages/baike_knowledge.wxml</text>
+<view class="container">
+  <text>百科知识</text>
+</view>

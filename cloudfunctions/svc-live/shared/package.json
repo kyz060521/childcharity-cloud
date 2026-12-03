@@ -1,0 +1,8 @@
+{
+  "name": "childcharity-shared",
+  "version": "1.0.0",
+  "description": "儿童公益教育平台 · 云函数共享内核",
+  "private": true,
+  "main": "index.js",
+  "engines": { "node": ">=16" }
+}

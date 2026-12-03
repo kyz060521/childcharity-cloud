@@ -1,0 +1,20 @@
+.page { padding: 24rpx 24rpx 60rpx; background: #f8f8f8; min-height: 100vh; }
+
+.summary { display: flex; justify-content: space-around; padding: 36rpx 0; border-radius: 24rpx; background: linear-gradient(135deg, #ffb199, #ff8a65); color: #fff; }
+.stat { display: flex; flex-direction: column; align-items: center; }
+.num { font-size: 48rpx; font-weight: 700; }
+.label { font-size: 22rpx; opacity: .85; margin-top: 8rpx; }
+
+.card { margin-top: 24rpx; padding: 24rpx; border-radius: 20rpx; background: #fff; }
+.card-title { font-size: 28rpx; font-weight: 600; color: #333; margin-bottom: 16rpx; }
+.empty { font-size: 24rpx; color: #bbb; padding: 20rpx 0; }
+
+.cat { display: flex; justify-content: space-between; padding: 12rpx 0; border-bottom: 1rpx solid #f5f5f5; }
+.cat-name { font-size: 26rpx; color: #444; }
+.cat-num { font-size: 24rpx; color: #ff8a65; }
+
+.fav { display: flex; align-items: center; padding: 12rpx 0; }
+.fav-cover { width: 140rpx; height: 88rpx; border-radius: 10rpx; background: #eee; }
+.fav-title { margin-left: 16rpx; font-size: 26rpx; color: #333; }
+
+.tip { text-align: center; color: #bbb; font-size: 24rpx; padding: 30rpx 0; }

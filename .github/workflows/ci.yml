@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 语法自检
+        run: node scripts/lint.js
+      - name: 同步共享内核
+        run: node scripts/sync-shared.js
+      - name: 单元测试（云函数与共享内核）
+        run: node --test "tests/*.test.js"
+      - name: 安装 SFU 依赖
+        run: cd server-live && npm install --omit=optional --no-audit --no-fund
+      - name: 单元测试（SFU 信令）
+        run: cd server-live && node --test "test/*.test.js"
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: 构建 SFU 镜像
+        run: docker build -t childcharity/server-live:${{ github.sha }} server-live

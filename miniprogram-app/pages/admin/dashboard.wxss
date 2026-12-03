@@ -1,0 +1,33 @@
+.page { padding: 24rpx; background: #f8f8f8; min-height: 100vh; }
+
+.scope { display: flex; margin-bottom: 20rpx; background: #fff; border-radius: 14rpx; overflow: hidden; }
+.scope-item { flex: 1; text-align: center; padding: 18rpx 0; font-size: 26rpx; color: #666; }
+.scope-item.active { background: #fff3ee; color: #ff8a65; font-weight: 600; }
+
+.hero { padding: 40rpx; border-radius: 20rpx; background: linear-gradient(135deg, #ff9a76, #ff6f61); color: #fff; text-align: center; }
+.hero-num { font-size: 64rpx; font-weight: 700; }
+.hero-label { display: block; margin-top: 8rpx; font-size: 24rpx; opacity: .9; }
+
+.grid { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 20rpx; }
+.cell { width: 31%; margin-bottom: 20rpx; padding: 24rpx 0; border-radius: 16rpx; background: #fff; text-align: center; }
+.num { display: block; font-size: 40rpx; font-weight: 700; color: #333; }
+.num.warn { color: #ff8a65; }
+.label { display: block; margin-top: 8rpx; font-size: 22rpx; color: #999; }
+
+.cta { margin-top: 20rpx; background: #ff8a65; color: #fff; }
+
+.trend { margin-top: 24rpx; padding: 24rpx; border-radius: 16rpx; background: #fff; }
+.trend-title { font-size: 26rpx; font-weight: 600; color: #333; margin-bottom: 16rpx; }
+.trend-row { display: flex; align-items: center; margin-bottom: 12rpx; }
+.day { width: 130rpx; font-size: 22rpx; color: #999; }
+.bar { height: 18rpx; border-radius: 9rpx; background: #ffb199; }
+.val { margin-left: 12rpx; font-size: 22rpx; color: #666; }
+
+.empty { padding: 40rpx; text-align: center; font-size: 24rpx; color: #bbb; background: #fff; border-radius: 16rpx; }
+.tip { text-align: center; color: #bbb; font-size: 24rpx; padding: 26rpx 0; }
+
+.export-card { margin-top: 24rpx; padding: 24rpx; border-radius: 16rpx; background: #fff; }
+.export-title { font-size: 26rpx; font-weight: 600; color: #333; }
+.export-ops { display: flex; margin-top: 18rpx; }
+.export-btn { flex: 1; margin-right: 16rpx; padding: 18rpx 0; text-align: center; font-size: 24rpx; color: #ff8a65; background: #fff3ee; border-radius: 12rpx; }
+.export-btn:last-child { margin-right: 0; }

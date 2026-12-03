@@ -1,0 +1,61 @@
+<!-- 登陆和未登陆 -->
+<view class="login_root" wx:if="{{userInfo}}">
+    <image class="avatar" src="{{userInfo.avatarUrl}}"></image>
+    <view>
+        <view class="name">{{userInfo.name}}</view>
+        <view class="role">{{roleLabel}}{{userInfo.phone ? ' · ' + userInfo.phone : ''}}</view>
+        <view class="tuichu" bindtap="tuichu">清除本地缓存</view>
+    </view>
+</view>
+<view wx:else class="login_root" bindtap="login">
+    <image class="avatar" src="/image/no_login.png"></image>
+    <view class="name">点击登录</view>
+</view>
+
+<view wx:if="{{userInfo}}">
+    <view class='my_item' bindtap="goChange">
+        <text>修改资料</text>
+        <view class='right_arrow' />
+    </view>
+
+    <view class='my_item' wx:if="{{!isVolunteer}}" bindtap="goVolunteer">
+        <text>申请成为志愿者</text>
+        <view class='right_arrow' />
+    </view>
+
+    <view class='my_item' wx:if="{{isVolunteer}}" bindtap="goMyContent">
+        <text>我的课程内容{{volunteerStatus === 'pending' ? '（审核中）' : ''}}</text>
+        <view class='right_arrow' />
+    </view>
+
+    <view class='my_item' wx:if="{{isSchoolAdmin}}" bindtap="goReview">
+        <text>审核中心</text>
+        <view class='right_arrow' />
+    </view>
+
+    <view class='my_item' wx:if="{{isSchoolAdmin}}" bindtap="goDashboard">
+        <text>数据看板</text>
+        <view class='right_arrow' />
+    </view>
+
+    <view class='my_item' wx:if="{{isPlatformAdmin}}" bindtap="goAccounts">
+        <text>账号与学校管理</text>
+        <view class='right_arrow' />
+    </view>
+</view>
+
+<!-- 底部导航栏 -->
+<view class="tab-bar">
+  <view class="tab-item" bindtap="navigateToHome">
+    <image class="tab-icon" src="/asset/imgs/Bottom_Navigation_Hom.png"></image>
+    <text class="tab-title">首页</text>
+  </view>
+  <view class="tab-item" bindtap="navigateToCourses">
+    <image class="tab-icon" src="/asset/imgs/Bottom_Navigation_Les.png"></image>
+    <text class="tab-title">课程</text>
+  </view>
+  <view class="tab-item" bindtap="navigateToProfile">
+    <image class="tab-icon" src="/asset/imgs/Bottom_Navigation_My_1.png"></image>
+    <text class="tab-title">我的</text>
+  </view>
+</view>

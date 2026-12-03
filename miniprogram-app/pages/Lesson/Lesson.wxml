@@ -1,0 +1,48 @@
+<!--pages/Lesson/Lesson.wxml-->
+<view class="page">
+  <view class="filter">
+    <view
+      wx:for="{{subjects}}"
+      wx:key="*this"
+      class="chip {{activeIndex === index ? 'chip-active' : ''}}"
+      data-index="{{index}}"
+      bindtap="switchSubject"
+    >{{item}}</view>
+  </view>
+
+  <view class="entry" bindtap="goLive">
+    <text class="entry-title">正在直播的公益课堂</text>
+    <text class="entry-arrow">去看看 ›</text>
+  </view>
+
+  <view class="grid">
+    <view class="card" wx:for="{{courses}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <image class="cover" src="{{item.thumbnail}}" mode="aspectFill" />
+      <text class="title">{{item.title}}</text>
+      <text class="desc">{{item.description}}</text>
+      <view class="meta">
+        <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="tag">{{tag}}</text>
+        <text class="duration" wx:if="{{item.durationMin}}">{{item.durationMin}} 分钟</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tip" wx:if="{{loading}}">加载中…</view>
+  <view class="tip" wx:elif="{{!courses.length}}">暂无课程，等待志愿者老师上传</view>
+  <view class="tip" wx:elif="{{!hasMore}}">没有更多了~</view>
+</view>
+
+<view class="tab-bar">
+  <view class="tab-item" bindtap="navigateToHome">
+    <image class="tab-icon" src="/asset/imgs/Bottom_Navigation_Hom.png" />
+    <text class="tab-title">首页</text>
+  </view>
+  <view class="tab-item" bindtap="navigateToCourses">
+    <image class="tab-icon" src="/asset/imgs/Bottom_Navigation_Les_1.png" />
+    <text class="tab-title">课程</text>
+  </view>
+  <view class="tab-item" bindtap="navigateToProfile">
+    <image class="tab-icon" src="/asset/imgs/Bottom_Navigation_My.png" />
+    <text class="tab-title">我的</text>
+  </view>
+</view>

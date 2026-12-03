@@ -1,0 +1,15 @@
+<!--pages/login/login.wxml-->
+<view class="root">
+  <view class="top">
+    <image class="login-img" src="/image/logo.jpg"></image>
+  </view>
+  <form bindsubmit="create_login">
+    <view class="item">
+      <text>手机：</text>
+      <input name="phone" type="number" maxlength="11" placeholder="选填，用于绑定账号" />
+    </view>
+    <button class="submit" form-type="submit"><text>进入平台</text></button>
+  </form>
+  <view class="zhuce" bindtap="zhuce">首次使用？先去完善资料</view>
+  <view class="tip-line">小程序内身份由微信自动识别，无需密码</view>
+</view>

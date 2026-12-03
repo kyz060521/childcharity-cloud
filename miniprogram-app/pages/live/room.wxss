@@ -1,0 +1,22 @@
+.room { display: flex; flex-direction: column; height: 100vh; background: #fff; }
+
+.stage { height: 420rpx; background: #111; display: flex; align-items: center; justify-content: center; }
+.player { width: 100%; height: 100%; }
+.stage-tip { color: #aaa; font-size: 26rpx; }
+
+.head { padding: 20rpx 24rpx 8rpx; }
+.title { display: block; font-size: 30rpx; font-weight: 600; color: #222; }
+.anchor { display: block; margin-top: 6rpx; font-size: 22rpx; color: #999; }
+
+.chat { flex: 1; padding: 12rpx 24rpx; background: #fafafa; }
+.chat-empty { font-size: 24rpx; color: #bbb; padding: 30rpx 0; text-align: center; }
+.msg { padding: 8rpx 0; }
+.who { font-size: 22rpx; color: #ff8a65; margin-right: 10rpx; }
+.text { font-size: 26rpx; color: #333; }
+
+.input-bar { display: flex; align-items: center; padding: 16rpx 24rpx; border-top: 1rpx solid #eee; }
+.input { flex: 1; height: 68rpx; padding: 0 20rpx; border-radius: 34rpx; background: #f4f4f4; font-size: 26rpx; }
+.send { margin-left: 16rpx; background: #ff8a65; color: #fff; }
+
+.anchor-bar { padding: 0 24rpx 24rpx; }
+.danger { background: #ff5252; color: #fff; width: 100%; }
