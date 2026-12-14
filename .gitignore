@@ -43,3 +43,6 @@ local.properties
 .idea/
 .vscode/
 *.iml
+
+# 微信开发者工具私有配置（含本机调试开关，不进版本库）
+project.private.config.json
