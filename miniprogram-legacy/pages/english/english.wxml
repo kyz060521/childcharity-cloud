@@ -1,0 +1,5 @@
+<!--pages/english.wxml-->
+<text>pages/english.wxml</text>
+<view class="container">
+  <text>英语启蒙</text>
+</view>

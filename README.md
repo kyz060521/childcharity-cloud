@@ -60,6 +60,7 @@ server-live/            WebRTC 信令与 SFU（纯 node + ws）
 miniprogram-app/        可运行的小程序（页面结构沿原项目，数据改走网关）
   utils/                request、api（接口清单+响应适配）、live（直播双路径）
   pages/                22 个页面：学习端 + 志愿者工作台 + 管理端
+miniprogram-legacy/     2025 版小程序原型归档（12 页、直连云开发，含包体与首屏优化），仅作对照，见其 README
 flutter-app/            多端客户端（JWT 登录、课程/直播/我的；已验证 analyze/test/build web/build apk）
 docs/                  01 架构 / 02 数据库 / 03 接口 / 04 权限 / 05 部署 / 06 设计与实现 / 07 页面与接口
 tests/                 云函数与共享内核单测 + 前端契约测试（Node 内置 test runner，零外部依赖）

@@ -1,0 +1,24 @@
+{
+    "pages": [
+        "pages/FirstPage/FirstPage",
+        "pages/home/home",
+        "pages/me/me",
+        "pages/me2/me2",
+        "pages/change/change",
+        "pages/register/register",
+        "pages/login/login",
+        "pages/firstPage",
+        "pages/Lesson/Lesson",
+        "pages/My/My",
+        "pages/index/index",
+        "pages/search/search"
+    ],
+    "window": {
+        "backgroundTextStyle": "light",
+        "navigationBarBackgroundColor": "#F8F8F8",
+        "navigationBarTitleText": "video",
+        "navigationBarTextStyle": "black"
+    },
+    "sitemapLocation": "sitemap.json"
+}
+}
